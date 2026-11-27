@@ -1,0 +1,35 @@
+buildscript {
+  repositories {
+    google()
+    mavenCentral()
+  }
+  dependencies {
+    classpath "com.google.devtools.ksp:symbol-processing-gradle-plugin:${rootProject.ext.kspVersion}"
+  }
+}
+
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+apply plugin: 'com.google.devtools.ksp'
+
+group = 'expo.modules.appfunctions'
+version = '0.1.0'
+
+dependencies {
+  implementation "androidx.appfunctions:appfunctions:1.0.0-rc01"
+  ksp "androidx.appfunctions:appfunctions-compiler:1.0.0-rc01"
+}
+
+android {
+  namespace "expo.modules.appfunctions"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+  lintOptions {
+    abortOnError false
+  }
+}

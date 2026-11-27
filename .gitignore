@@ -11,6 +11,15 @@ expo-env.d.ts
 
 # Native
 .kotlin/
+.gradle/
+.cxx/
+.externalNativeBuild/
+local.properties
+
+# Compiler outputs (including local Expo modules and KSP generated sources)
+build/
+
+# Signing and native backup files
 *.orig.*
 *.jks
 *.p8
