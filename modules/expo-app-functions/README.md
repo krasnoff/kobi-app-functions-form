@@ -7,8 +7,17 @@ native project regeneration:
 - `BaseFormService.kt`: `android/src/main/java/com/example/geminiform/`, matching its Kotlin package.
 - `service.xml`: its service declaration is merged into the `<application>` element in `android/src/main/AndroidManifest.xml`. It is a manifest fragment, not an Android XML resource.
 
-The supplied Kotlin files are copied without changes. The existing starter module
-and app UI are preserved.
+## Available tools
+
+- `fillForm(username, email, message)` updates the local draft; null fields are left unchanged.
+- `readForm()` returns a JSON string with `username`, `email`, and `message`.
+  Empty fields return empty strings. These are the values backing the controlled
+  `TextInput` components in `App.tsx`, synchronized on every text change, so Save
+  is not required. Reading does not change or submit the form and also works when
+  the UI is closed, returning the last stored draft.
+
+Rebuild and reinstall the Android development app after changing tools so KSP
+regenerates the service and tool discovery metadata.
 
 ## AppFunctions build setup
 
